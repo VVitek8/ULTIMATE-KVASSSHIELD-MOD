@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "emotemod"
+version = "1.1.0"
+displayName = "Emote Mod"
+description = "Random sound or emote from folders on a key + tiny jabarababba."
+
+[[dependencies.emotemod]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.emotemod]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+# PlayerAnimator нужен только на клиенте (анимации рисует клиент)
+[[dependencies.emotemod]]
+modId = "playeranimator"
+type = "required"
+versionRange = "[1,)"
+ordering = "AFTER"
+side = "CLIENT"

@@ -1,0 +1,40 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = '1.1.0'
+group = 'com.example.emotemod'
+base { archivesName = 'emotemod' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    maven { name = "KosmX"; url = 'https://maven.kosmx.dev/' }
+}
+
+dependencies {
+    // PlayerAnimator (KosmX) - библиотека, на которой построен Emotecraft; читает те же .json эмоции
+    implementation "dev.kosmx.player-anim:player-animation-lib-forge:${project.player_anim}"
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            // В dev-запуске играем под нужным ником (проверка уменьшения):
+            programArguments.addAll '--username', 'jabarababba'
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        emotemod { sourceSet sourceSets.main }
+    }
+}

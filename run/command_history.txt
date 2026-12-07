@@ -1,0 +1,2 @@
+/emotemod list
+/emotemod reload
