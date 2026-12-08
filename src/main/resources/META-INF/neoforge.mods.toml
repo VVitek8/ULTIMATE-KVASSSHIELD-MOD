@@ -4,7 +4,7 @@ license = "MIT"
 
 [[mods]]
 modId = "emotemod"
-version = "1.1.0"
+version = "1.2.0"
 displayName = "Emote Mod"
 description = "Random sound or emote from folders on a key + tiny jabarababba."
 

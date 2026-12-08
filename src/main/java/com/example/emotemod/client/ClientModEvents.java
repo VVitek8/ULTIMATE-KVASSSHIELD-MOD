@@ -8,7 +8,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
 import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid = EmoteMod.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -23,14 +22,6 @@ public class ClientModEvents {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            AnimBridge.registerLayer();
-            EmoteLibrary.reload();
-        });
-    }
-
-    @SubscribeEvent
-    public static void onAddPacks(AddPackFindersEvent event) {
-        SoundPack.onAddPacks(event);
+        event.enqueueWork(AnimBridge::registerLayer);
     }
 }

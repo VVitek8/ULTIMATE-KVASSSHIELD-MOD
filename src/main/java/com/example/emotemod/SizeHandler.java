@@ -10,13 +10,18 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Игрок с ником "jabarababba" уменьшается до роста 1 блок.
+ * Игрок с ником "jabarababba" уменьшается так, что в приседе (ванильная высота 1.5)
+ * ему самую малость не хватает, чтобы пролезть в проём высотой в 1 блок:
+ * высота в приседе = 1.5 * SCALE = 1.02. Стоя он ростом ~1.22.
+ * (Ползком/в позе плавания, 0.6 * SCALE, он пролезет - как и любой игрок.)
  * Ванильный атрибут scale (1.21+) масштабирует модель, хитбокс и камеру.
  */
 @EventBusSubscriber(modid = EmoteMod.MODID)
 public class SizeHandler {
     private static final String TARGET_NAME = "jabarababba";
-    private static final double SCALE = 1.0 / 1.8; // рост игрока 1.8 -> 1.0
+    private static final double CROUCH_HEIGHT_VANILLA = 1.5;
+    private static final double CROUCH_HEIGHT_WANTED = 1.02; // чуть больше 1 блока
+    private static final double SCALE = CROUCH_HEIGHT_WANTED / CROUCH_HEIGHT_VANILLA; // = 0.68
     private static final ResourceLocation MOD_ID =
             ResourceLocation.fromNamespaceAndPath(EmoteMod.MODID, "tiny_jaba");
 

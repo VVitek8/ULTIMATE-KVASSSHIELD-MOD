@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.78'
 }
 
-version = '1.1.0'
+version = '1.2.0'
 group = 'com.example.emotemod'
 base { archivesName = 'emotemod' }
 
@@ -38,3 +38,56 @@ neoForge {
         emotemod { sourceSet sourceSets.main }
     }
 }
+
+// ---------------------------------------------------------------------------
+// Автогенерация данных по файлам в assets/emotemod/sounds и assets/emotemod/emotes:
+//   assets/emotemod/sounds.json       - описание звуков для игры
+//   META-INF/emotemod/sounds.txt      - список звуков (мод регистрирует по нему SoundEvent'ы)
+//   META-INF/emotemod/emotes.txt      - список эмоций (сервер выбирает случайную по нему)
+// Просто положи файлы в папки и пересобери (runClient / build).
+// ---------------------------------------------------------------------------
+def modIdStr = 'emotemod'
+def soundsSrc = file("src/main/resources/assets/${modIdStr}/sounds")
+def emotesSrc = file("src/main/resources/assets/${modIdStr}/emotes")
+def genRes = layout.buildDirectory.dir('generated/emotemod-resources').get().asFile
+
+def listNames = { File dir, String ext ->
+    def names = []
+    if (dir.isDirectory()) {
+        dir.listFiles().sort { it.name }.each { f ->
+            if (!f.isFile() || f.name == 'README.txt') return
+            if (!f.name.endsWith(ext)) {
+                logger.warn("emotemod: игнорирую '${f.name}' (нужно расширение ${ext} строчными буквами)")
+                return
+            }
+            def n = f.name.substring(0, f.name.length() - ext.length())
+            if (!(n ==~ /[a-z0-9._-]+/)) {
+                throw new GradleException("emotemod: плохое имя файла '${f.name}' в ${dir}. " +
+                        "Разрешены только строчные латинские буквы, цифры, _ - . (например jaba_laugh${ext})")
+            }
+            names << n
+        }
+    }
+    return names
+}
+
+tasks.register('generateEmoteModData') {
+    inputs.files(fileTree(soundsSrc))
+    inputs.files(fileTree(emotesSrc))
+    outputs.dir(genRes)
+    doLast {
+        def sounds = listNames(soundsSrc, '.ogg')
+        def emotes = listNames(emotesSrc, '.json')
+        new File(genRes, "assets/${modIdStr}").mkdirs()
+        new File(genRes, 'META-INF/emotemod').mkdirs()
+        def soundsJson = sounds.collectEntries { n -> [(n): [sounds: [(modIdStr + ':' + n).toString()]]] }
+        new File(genRes, "assets/${modIdStr}/sounds.json").text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(soundsJson))
+        new File(genRes, 'META-INF/emotemod/sounds.txt').text = sounds.join('\n')
+        new File(genRes, 'META-INF/emotemod/emotes.txt').text = emotes.join('\n')
+        logger.lifecycle("emotemod: звуков ${sounds.size()}, эмоций ${emotes.size()}")
+    }
+}
+
+sourceSets.main.resources.srcDir genRes
+tasks.named('processResources') { dependsOn 'generateEmoteModData' }

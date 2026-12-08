@@ -2,8 +2,6 @@ package com.example.emotemod.client;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 
 import com.example.emotemod.EmoteMod;
@@ -30,19 +28,23 @@ public class AnimBridge {
         PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(LAYER_ID, 42, player -> new ModifierLayer<>());
     }
 
-    /** Читает файл эмоции (формат Emotecraft .json). */
-    public static List<KeyframeAnimation> load(Path file) throws IOException {
-        try (InputStream in = Files.newInputStream(file)) {
-            return AnimationSerializing.deserializeAnimation(in);
-        }
+    /** Читает эмоцию Emotecraft (.json). */
+    public static List<KeyframeAnimation> load(InputStream in) throws IOException {
+        return AnimationSerializing.deserializeAnimation(in);
     }
 
     @SuppressWarnings("unchecked")
+    private static ModifierLayer<IAnimation> layer(AbstractClientPlayer player) {
+        return (ModifierLayer<IAnimation>) PlayerAnimationAccess.getPlayerAssociatedData(player).get(LAYER_ID);
+    }
+
     public static void play(AbstractClientPlayer player, KeyframeAnimation animation) {
-        ModifierLayer<IAnimation> layer =
-                (ModifierLayer<IAnimation>) PlayerAnimationAccess.getPlayerAssociatedData(player).get(LAYER_ID);
-        if (layer != null) {
-            layer.setAnimation(new KeyframeAnimationPlayer(animation));
-        }
+        ModifierLayer<IAnimation> layer = layer(player);
+        if (layer != null) layer.setAnimation(new KeyframeAnimationPlayer(animation));
+    }
+
+    public static void stop(AbstractClientPlayer player) {
+        ModifierLayer<IAnimation> layer = layer(player);
+        if (layer != null) layer.setAnimation(null);
     }
 }

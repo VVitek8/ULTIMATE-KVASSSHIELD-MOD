@@ -11,7 +11,8 @@ public class EmoteMod {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public EmoteMod(IEventBus modBus) {
-        Folders.ensure();
+        ModSounds.register(modBus);
         modBus.addListener(Network::register);
+        LOGGER.info("emotemod: {} sounds, {} emotes bundled", Index.SOUNDS.size(), Index.EMOTES.size());
     }
 }
