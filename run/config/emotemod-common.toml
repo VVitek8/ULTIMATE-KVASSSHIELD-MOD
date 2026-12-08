@@ -1,0 +1,25 @@
+#Сколько секунд длится эффект Jabarababba Simulator
+# Default: 60
+# Range: 1 ~ 3600
+jabarababbaSimulatorSeconds = 60
+
+#Относительные шансы исходов кнопки G. 0 = исход отключён.
+[weights]
+	# Default: 30
+	# Range: 0 ~ 1000
+	nothing = 30
+	# Default: 25
+	# Range: 0 ~ 1000
+	sound = 25
+	# Default: 20
+	# Range: 0 ~ 1000
+	emote = 20
+	# Default: 10
+	# Range: 0 ~ 1000
+	jabarababbaSimulator = 10
+	# Default: 8
+	# Range: 0 ~ 1000
+	piano = 8
+	# Default: 7
+	# Range: 0 ~ 1000
+	death = 7

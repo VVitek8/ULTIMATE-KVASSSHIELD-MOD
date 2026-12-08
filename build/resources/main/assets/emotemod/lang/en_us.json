@@ -1,4 +1,13 @@
 {
-  "key.emotemod.action": "Random sound / emote",
-  "key.categories.emotemod": "Emote Mod"
+  "key.emotemod.action": "Ultimate button",
+  "key.categories.emotemod": "Emote Mod",
+  "emotemod.outcome.nothing": "Nothing",
+  "emotemod.outcome.sound": "Sound",
+  "emotemod.outcome.emote": "Emote",
+  "emotemod.outcome.death": "Death",
+  "emotemod.outcome.jaba": "Jabarababba Simulator",
+  "emotemod.outcome.piano": "Piano",
+  "emotemod.roll.result": "You got: %s",
+  "effect.emotemod.jabarababba_simulator": "Jabarababba Simulator",
+  "block.emotemod.piano": "Piano"
 }

@@ -1,2 +1,4 @@
 /emotemod list
 /emotemod reload
+/time set day
+/gamerule keepInventory true

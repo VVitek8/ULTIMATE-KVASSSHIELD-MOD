@@ -1,0 +1,24 @@
+{
+  "minecraft:recipes/decorations/crafting_table": {
+    "criteria": {
+      "unlock_right_away": "2026-12-08 23:07:59 +0400"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/chest": {
+    "criteria": {
+      "has_lots_of_items": "2026-12-08 23:20:31 +0400"
+    },
+    "done": true
+  },
+  "minecraft:adventure/adventuring_time": {
+    "criteria": {
+      "minecraft:dark_forest": "2026-12-08 23:20:12 +0400",
+      "minecraft:meadow": "2026-12-08 23:13:26 +0400",
+      "minecraft:plains": "2026-12-08 23:11:10 +0400",
+      "minecraft:jagged_peaks": "2026-12-08 23:08:13 +0400"
+    },
+    "done": false
+  },
+  "DataVersion": 3955
+}

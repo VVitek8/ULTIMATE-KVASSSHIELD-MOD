@@ -21,7 +21,7 @@ public class SizeHandler {
     private static final String TARGET_NAME = "jabarababba";
     private static final double CROUCH_HEIGHT_VANILLA = 1.5;
     private static final double CROUCH_HEIGHT_WANTED = 1.02; // чуть больше 1 блока
-    private static final double SCALE = CROUCH_HEIGHT_WANTED / CROUCH_HEIGHT_VANILLA; // = 0.68
+    public static final double SCALE = CROUCH_HEIGHT_WANTED / CROUCH_HEIGHT_VANILLA; // = 0.68
     private static final ResourceLocation MOD_ID =
             ResourceLocation.fromNamespaceAndPath(EmoteMod.MODID, "tiny_jaba");
 
@@ -33,7 +33,9 @@ public class SizeHandler {
         AttributeInstance scale = player.getAttribute(Attributes.SCALE);
         if (scale == null) return;
 
-        boolean isTarget = player.getGameProfile().getName().equals(TARGET_NAME);
+        // Пока действует эффект Jabarababba Simulator, постоянный модификатор снимаем (чтобы размеры не складывались)
+        boolean isTarget = player.getGameProfile().getName().equals(TARGET_NAME)
+                && !player.hasEffect(ModEffects.JABA_SIMULATOR);
         boolean has = scale.hasModifier(MOD_ID);
 
         if (isTarget && !has) {

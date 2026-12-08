@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "emotemod:block/piano_side",
+    "down": "emotemod:block/piano_side",
+    "up": "emotemod:block/piano_top",
+    "north": "emotemod:block/piano_front",
+    "south": "emotemod:block/piano_side",
+    "west": "emotemod:block/piano_side",
+    "east": "emotemod:block/piano_side"
+  }
+}

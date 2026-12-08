@@ -15,10 +15,11 @@ public class ClientEvents {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         while (ClientModEvents.ACTION_KEY.consumeClick()) {
-            if (mc.player != null && mc.screen == null) {
+            if (mc.player != null && mc.screen == null && !RollOverlay.isActive()) {
                 PacketDistributor.sendToServer(new TriggerPayload());
             }
         }
+        RollOverlay.tick();
         EmoteLibrary.tick();
     }
 }

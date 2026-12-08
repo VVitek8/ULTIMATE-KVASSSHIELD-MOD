@@ -1,4 +1,13 @@
 {
-  "key.emotemod.action": "Случайный звук / эмоция",
-  "key.categories.emotemod": "Emote Mod"
+  "key.emotemod.action": "Ультимативная кнопка",
+  "key.categories.emotemod": "Emote Mod",
+  "emotemod.outcome.nothing": "Ничего",
+  "emotemod.outcome.sound": "Звук",
+  "emotemod.outcome.emote": "Эмоция",
+  "emotemod.outcome.death": "Смерть",
+  "emotemod.outcome.jaba": "Jabarababba Simulator",
+  "emotemod.outcome.piano": "Рояль",
+  "emotemod.roll.result": "Выпало: %s",
+  "effect.emotemod.jabarababba_simulator": "Jabarababba Simulator",
+  "block.emotemod.piano": "Рояль"
 }
