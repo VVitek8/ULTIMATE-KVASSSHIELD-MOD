@@ -6,7 +6,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -44,7 +43,9 @@ public class OutcomeActions {
     /** Вещи очищаются ДО смерти, поэтому keepInventory их не спасает. */
     private static void die(ServerPlayer player) {
         player.getInventory().clearContent(); // основной инвентарь + броня + вторая рука
-        player.kill();
+        // свой тип урона "jackpot" (сообщение смерти из lang), обходит креатив/броню/эффекты через теги
+        player.hurt(ModDamage.source(player.level(), ModDamage.JACKPOT), Float.MAX_VALUE);
+        if (player.isAlive()) player.kill();
     }
 
     private static void jaba(ServerPlayer player) {
@@ -58,34 +59,31 @@ public class OutcomeActions {
         int x = feet.getX(), z = feet.getZ();
         int startY = feet.getY() + 2;               // сразу над головой
         int topY = level.getMaxBuildHeight() - 1;
-        if (startY > topY) { noPiano(player); return; }
+        if (startY > topY - 3) { noPiano(player); return; }
 
         BlockPos.MutableBlockPos cur = new BlockPos.MutableBlockPos();
 
-        // 1) Над игроком по всей высоте не должно быть бедрока (и прочего неломаемого)
-        for (int y = startY; y <= topY; y++) {
-            cur.set(x, y, z);
-            BlockState st = level.getBlockState(cur);
-            if (st.is(Blocks.BEDROCK) || st.getDestroySpeed(level, cur) < 0) {
-                noPiano(player);
-                return;
+        // Рояль 3x3: над игроком по всей высоте в этих 9 колоннах не должно быть бедрока (и прочего неломаемого)
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int y = startY; y <= topY; y++) {
+                    cur.set(x + dx, y, z + dz);
+                    if (!level.isLoaded(cur)) continue;
+                    BlockState st = level.getBlockState(cur);
+                    if (st.is(Blocks.BEDROCK) || st.getDestroySpeed(level, cur) < 0) {
+                        noPiano(player);
+                        return;
+                    }
+                }
             }
         }
 
-        // 2) Пробиваем шахту от головы до точки появления рояля
-        int spawnY = Math.min(topY, feet.getY() + PIANO_HEIGHT);
-        for (int y = startY; y <= spawnY; y++) {
-            cur.set(x, y, z);
-            if (!level.getBlockState(cur).isAir()) {
-                level.destroyBlock(cur.immutable(), false);
-            }
-        }
-
-        // 3) Роняем рояль: урон как у наковальни (максимум), на землю не ставится
-        FallingBlockEntity piano = FallingBlockEntity.fall(level, new BlockPos(x, spawnY, z),
-                ModBlocks.PIANO.get().defaultBlockState());
-        piano.disableDrop();
-        piano.setHurtsEntities(2.0f, 40);
+        // Рояль появляется на вершине мира над игроком и падает, ломая всё на пути
+        PianoEntity piano = new PianoEntity(ModEntities.PIANO.get(), level);
+        piano.setPos(x + 0.5, topY - 1, z + 0.5);
+        piano.setYRot(player.getRandom().nextInt(4) * 90.0f);
+        piano.setTargetY(player.getY());
+        level.addFreshEntity(piano);
     }
 
     private static void noPiano(ServerPlayer player) {

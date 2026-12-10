@@ -16,6 +16,7 @@ public class EmoteMod {
         ModSounds.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModEffects.EFFECTS.register(modBus);
+        ModEntities.ENTITIES.register(modBus);
         modBus.addListener(Network::register);
         container.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);
         LOGGER.info("emotemod: {} sounds, {} emotes bundled", Index.SOUNDS.size(), Index.EMOTES.size());

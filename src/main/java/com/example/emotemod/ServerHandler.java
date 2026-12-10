@@ -38,9 +38,12 @@ public class ServerHandler {
         if (last != null && now - last < COOLDOWN_TICKS) return;
         LAST_USE.put(player.getUUID(), now);
 
-        Outcome outcome = Outcome.roll(player.getRandom());
+        int[] weights = Outcome.effectiveWeights();
+        Outcome outcome = Outcome.roll(weights, player.getRandom());
         PENDING.put(player.getUUID(), new Pending(outcome, player.server.getTickCount() + TIMEOUT_TICKS));
-        PacketDistributor.sendToPlayer(player, new RollPayload(outcome.ordinal()));
+        java.util.List<Integer> list = new java.util.ArrayList<>();
+        for (int w : weights) list.add(w);
+        PacketDistributor.sendToPlayer(player, new RollPayload(outcome.ordinal(), list));
     }
 
     public static void onRollDone(RollDonePayload payload, IPayloadContext ctx) {

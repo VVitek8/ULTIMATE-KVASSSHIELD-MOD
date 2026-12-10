@@ -9,5 +9,14 @@
   "emotemod.outcome.piano": "Рояль",
   "emotemod.roll.result": "Выпало: %s",
   "effect.emotemod.jabarababba_simulator": "Jabarababba Simulator",
-  "block.emotemod.piano": "Рояль"
+  "block.emotemod.piano": "Рояль",
+  "emotemod.rarity.green": "Редкий",
+  "emotemod.rarity.blue": "Сверхредкий",
+  "emotemod.rarity.purple": "Эпический",
+  "emotemod.rarity.red": "Мифический",
+  "emotemod.rarity.yellow": "Легендарный",
+  "death.attack.emotemod_piano": "на %1$s комично упал рояль",
+  "death.attack.emotemod_piano.player": "на %1$s комично упал рояль",
+  "death.attack.emotemod_jackpot": "%1$s попадает в тот самый 1%%",
+  "death.attack.emotemod_jackpot.player": "%1$s попадает в тот самый 1%%"
 }

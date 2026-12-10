@@ -9,6 +9,7 @@
     "criteria": {
       "minecraft:snowy_slopes": "2026-12-07 22:57:29 +0400",
       "minecraft:meadow": "2026-12-07 22:54:53 +0400",
+      "minecraft:dripstone_caves": "2026-12-09 15:22:35 +0400",
       "minecraft:plains": "2026-12-07 22:53:41 +0400",
       "minecraft:jagged_peaks": "2026-12-07 23:02:31 +0400"
     },
@@ -17,6 +18,12 @@
   "minecraft:husbandry/root": {
     "criteria": {
       "consumed_item": "2026-12-08 23:06:54 +0400"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/soul_lantern": {
+    "criteria": {
+      "has_soul_torch": "2026-12-10 15:18:11 +0400"
     },
     "done": true
   },

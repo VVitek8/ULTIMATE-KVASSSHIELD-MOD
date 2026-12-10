@@ -2,3 +2,8 @@
 # Default: 1.0
 # Range: 0.25 ~ 20.0
 animationSpeed = 1.0
+#Где показывать анимацию: LEFT (слева), CENTER (по центру), RIGHT (справа)
+#Allowed Values: LEFT, CENTER, RIGHT
+animationPosition = "CENTER"
+#Показывать иконки исходов поверх кейсов в рулетке
+showCaseIcons = true

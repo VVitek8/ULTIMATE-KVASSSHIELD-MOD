@@ -9,5 +9,14 @@
   "emotemod.outcome.piano": "Piano",
   "emotemod.roll.result": "You got: %s",
   "effect.emotemod.jabarababba_simulator": "Jabarababba Simulator",
-  "block.emotemod.piano": "Piano"
+  "block.emotemod.piano": "Piano",
+  "emotemod.rarity.green": "Rare",
+  "emotemod.rarity.blue": "Super Rare",
+  "emotemod.rarity.purple": "Epic",
+  "emotemod.rarity.red": "Mythic",
+  "emotemod.rarity.yellow": "Legendary",
+  "death.attack.emotemod_piano": "%1$s died from a piano",
+  "death.attack.emotemod_piano.player": "%1$s died from a piano",
+  "death.attack.emotemod_jackpot": "%1$s was the lucky 10%% who won the big jackpot",
+  "death.attack.emotemod_jackpot.player": "%1$s was the lucky 10%% who won the big jackpot"
 }

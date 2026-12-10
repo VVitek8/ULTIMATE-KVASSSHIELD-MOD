@@ -10,6 +10,6 @@ public class ClientPayloadHandler {
     }
 
     public static void onRoll(RollPayload payload, IPayloadContext ctx) {
-        RollOverlay.start(Outcome.byIndex(payload.outcome()));
+        RollOverlay.start(Outcome.byIndex(payload.outcome()), payload.weights());
     }
 }

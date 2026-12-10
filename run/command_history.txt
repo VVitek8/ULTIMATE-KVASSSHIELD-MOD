@@ -2,3 +2,8 @@
 /emotemod reload
 /time set day
 /gamerule keepInventory true
+/time set day
+/setblock 10 64 -32 emotemod:piano
+/tick freeze
+/tick unfreeze
+/tick freeze
